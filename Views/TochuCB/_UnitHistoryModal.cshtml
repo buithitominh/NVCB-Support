@@ -1,0 +1,88 @@
+﻿@model NVCBManagement.Models.PersonUnitHistory
+@{
+    Layout = null;
+    var id = (int)ViewBag.IDCBCS;
+}
+<div class="modal fade" id="unitModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-primary text-white py-2">
+                <h5 class="modal-title"><i class="fas fa-people-arrows mr-2"></i> Thêm đơn vị công tác</h5>
+                <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <form id="unitForm" method="post" asp-controller="TochuCB" asp-action="UnitHistoryAdd">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="IDCBCS" value="@id" />
+
+                <div class="modal-body">
+                    <div id="unitAlert" class="alert alert-danger d-none"></div>
+
+                    <div class="form-group">
+                        <label class="small font-weight-bold d-block mb-1">Loại đơn vị</label>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input class="custom-control-input" type="radio" name="LoaiDonVi" id="opt-internal" value="in" checked>
+                            <label class="custom-control-label" for="opt-internal">Trong cơ quan (Đội)</label>
+                        </div>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input class="custom-control-input" type="radio" name="LoaiDonVi" id="opt-external" value="out">
+                            <label class="custom-control-label" for="opt-external">Đơn vị ngoài cơ quan</label>
+                        </div>
+                    </div>
+
+                    <div id="grp-doi" class="form-group js-internal">
+                        <label class="small font-weight-bold">Đội</label>
+                        <select class="form-control" name="IDDOI"
+                                asp-items="(IEnumerable<SelectListItem>)ViewBag.DoiList">
+                            <option value="">-- chọn --</option>
+                        </select>
+                    </div>
+
+                    <div id="grp-donvi" class="form-group js-external d-none">
+                        <label class="small font-weight-bold">Đơn vị ngoài</label>
+                        <div class="input-group">
+                            <select class="form-control js-donvi" name="IDDONVI"
+                                    asp-items="(IEnumerable<SelectListItem>)ViewBag.DonviList">
+                                <option value="">-- chọn --</option>
+                            </select>
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-secondary js-donvi-add" title="Thêm đơn vị">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="small font-weight-bold">Chức vụ</label>
+                        <select class="form-control" name="IDCHUCVU"
+                                asp-items="(IEnumerable<SelectListItem>)ViewBag.ChucVuList">
+                            <option value="">-- chọn --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label class="small font-weight-bold">Từ ngày</label>
+                            <input type="date" class="form-control" name="FromDate" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="small font-weight-bold">Đến ngày</label>
+                            <input type="date" class="form-control" name="ToDate" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="small font-weight-bold">Ghi chú</label>
+                        <input class="form-control" name="GhiChu" />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

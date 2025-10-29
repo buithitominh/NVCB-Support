@@ -1,0 +1,78 @@
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model NVCBManagement.Models.CBCSIndexVM
+
+@{
+    ViewData["Title"] = "Danh sách CBCS";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex align-items-center justify-content-between">
+        <button class="btn btn-sm btn-primary js-add-cbcs">
+            <i class="fas fa-plus"></i> Thêm CBCS
+        </button>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-sm">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Họ tên</th>
+                        <th style="width: 160px;">Đội</th>
+                        <th style="width: 160px;">Chức vụ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var c in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <a href="javascript:void(0)" class="js-edit-cbcs" data-id="@c.IDCBCS">
+                                @c.Hoten
+                            </a>
+                        </td>
+                        <td>@c.DOI?.TenDoi</td>
+                        <td>@c.CHUCVU?.TENCHUCVU</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer bg-white">
+            @Html.PagedListPager(
+                Model.Items,
+                page => Url.Action("Index", new {
+                    page,
+                    doiId = Model.DoiId,
+                    chucVuId = Model.ChucVuId,
+                    search = Model.Search
+                }),
+                new PagedListRenderOptions
+                {
+                    DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                    DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                    DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                    DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                    DisplayLinkToIndividualPages = true,
+                    MaximumPageNumbersToDisplay = 5,
+                    UlElementClasses = new[] { "pagination", "justify-content-center", "mb-0" },
+                    LiElementClasses = new[] { "page-item" },
+                    PageClasses = new[] { "page-link" },
+                    LinkToFirstPageFormat = "« Đầu",
+                    LinkToPreviousPageFormat = "‹ Trước",
+                    LinkToNextPageFormat = "Tiếp ›",
+                    LinkToLastPageFormat = "Cuối »"
+                })
+        </div>
+    </div>
+</div>
+
+<!-- Modal placeholder -->
+<div id="modal-cbcs" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true"></div>
+
+@section Scripts{
+    <script src="~/js/hsnv.app.js"></script>
+}

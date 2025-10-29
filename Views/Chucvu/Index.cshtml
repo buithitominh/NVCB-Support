@@ -1,0 +1,73 @@
+﻿@model IEnumerable<NVCBManagement.Models.ChucVu>
+
+@{
+    ViewData["Title"] = "";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var here = Context?.Request?.Path + Context?.Request?.QueryString;
+}
+
+<table class="table table-bordered table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>
+                Tên chức vụ
+            </th>
+            <th style="width: 200px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TENCHUCVU)
+            </td>
+            <td>
+                <encrypted-anchor class="btn btn-warning btn-sm"
+                asp-action="Edit" asp-controller="Chucvu"
+                asp-route-id="@item.IDCHUCVU"
+                asp-route-returnUrl="@here">
+                Edit
+                </encrypted-anchor>
+
+                    <form class="frm-delete d-inline-block m-0" method="post"
+                          asp-action="Delete" asp-controller="Chucvu"
+                          asp-route-id="@item.IDCHUCVU"
+                          asp-route-returnUrl="@here">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+                    </form>
+                
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<p>
+    <encrypted-anchor asp-controller="Chucvu"
+                      asp-action="Create"
+                      asp-route-returnUrl="@here">Tạo mới</encrypted-anchor>
+</p>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.querySelectorAll("form.frm-delete").forEach(frm => {
+          frm.addEventListener("submit", function(e){
+            e.preventDefault();
+            const form = this;
+            Swal.fire({
+              title: 'Bạn có chắc muốn xóa?',
+              text: 'Thao tác này không thể hoàn tác!',
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#d33',
+              cancelButtonText: 'Hủy',
+              confirmButtonText: 'Xóa'
+            }).then(r => { if (r.isConfirmed) form.submit(); });
+          });
+        });
+    </script>
+}

@@ -1,0 +1,61 @@
+﻿@model NVCBManagement.Models.StatsVM
+@{
+    ViewData["Title"] = "Thống kê Tổ chức – Cán bộ";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex align-items-center">
+        <form class="form-inline" method="get">
+            <label class="mr-2 mb-0 small text-muted">Từ ngày</label>
+            <input type="date" name="from" class="form-control form-control-sm mr-3" value="@Model.From.ToString("yyyy-MM-dd")" />
+            <label class="mr-2 mb-0 small text-muted">Đến ngày</label>
+            <input type="date" name="to" class="form-control form-control-sm mr-3" value="@Model.To.ToString("yyyy-MM-dd")" />
+            <button class="btn btn-sm btn-primary"><i class="fas fa-search mr-1"></i> Lọc</button>
+            <button type="button" class="btn btn-sm btn-light ml-2" onclick="window.print()"><i class="fas fa-print mr-1"></i> In</button>
+        </form>
+    </div>
+    <div class="card-body">
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Điều chuyển đơn vị (giao khoảng)</div>
+                        <div class="h4 mb-0 font-weight-bold text-gray-800">@Model.SoLanDieuChuyenDonVi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Thay đổi bậc hàm</div>
+                        <div class="h4 mb-0 font-weight-bold text-gray-800">@Model.SoLanThayDoiBacHam</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Khóa đào tạo (giao khoảng)</div>
+                        <div class="h4 mb-0 font-weight-bold text-gray-800">@Model.SoKhoaDaoTao</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        @@media print {
+            .navbar, .sidebar, form.form-inline, .btn, .card-header {
+                display: none !important;
+            }
+
+            .card, .card-body {
+                border: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+}

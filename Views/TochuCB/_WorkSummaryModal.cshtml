@@ -1,0 +1,62 @@
+﻿@model NVCBManagement.Models.PersonWorkSummary
+@{
+    Layout = null; 
+    var isEdit = Model?.WorkSumId > 0;
+}
+
+<div class="modal fade" id="worksumModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-secondary text-white py-2">
+                <h6 class="modal-title"><i class="fas fa-briefcase mr-1"></i> @(isEdit ? "Sửa tóm tắt công tác" : "Thêm tóm tắt công tác")</h6>
+                <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <form id="worksumForm" method="post" asp-action="WorkSummarySave" asp-controller="TochuCB">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="WorkSumId" value="@Model.WorkSumId" />
+                <input type="hidden" name="IDCBCS" value="@Model.IDCBCS" />
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group col-md-3"><label>Từ tháng/năm</label>
+                            <input type="date" name="FromDate" class="form-control" value="@(Model.FromDate?.ToString("yyyy-MM-dd"))" />
+                        </div>
+                        <div class="form-group col-md-3"><label>Đến tháng/năm</label>
+                            <input type="date" name="ToDate" class="form-control" value="@(Model.ToDate?.ToString("yyyy-MM-dd"))" /></div>
+                        <div class="form-group col-md-6"><label>Chức danh - chức vụ</label>
+                            <input name="ChucDanh" class="form-control" value="@Model.ChucDanh" /></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6"><label>Công tác chuyên trách</label>
+                            <input name="CongTacChuyenTrach" class="form-control" value="@Model.CongTacChuyenTrach" /></div>
+                        <div class="form-group col-md-6"><label>Đơn vị</label>
+                            <input name="DonVi" class="form-control" value="@Model.DonVi" /></div>
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label">File đính kèm (PDF)</label>
+                        <input type="file" name="attachFile" accept="application/pdf" class="form-control" />
+                    </div>
+
+                    @if (Model.AttachmentId != null)
+                    {
+                        <div class="d-flex align-items-center gap-3">
+                            <a class="link-primary" target="_blank"
+                               href="@Url.Action("DegreePreview", "TochuCB", new { id = Model.AttachmentId })">
+                                Xem file hiện tại
+                            </a>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="removeFile" value="true" id="rmfile">
+                                <label class="form-check-label" for="rmfile">Xoá file</label>
+                            </div>
+                        </div>
+                    }
+                    <input type="hidden" name="attachmentId" value="@(Model.AttachmentId?.ToString())" />
+
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-light" data-dismiss="modal" type="button">Hủy</button>
+                    <button class="btn btn-secondary" type="submit"><i class="fas fa-save mr-1"></i> Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

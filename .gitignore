@@ -1,0 +1,53 @@
+## --- Visual Studio / .NET build artifacts ---
+.vs/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Tt]est[Rr]esult*/
+[Aa]rtifacts/
+x64/
+x86/
+*.pdb
+*.cache
+*.tlog
+*.log
+*.tmp
+*.temp
+
+## --- Publish outputs (bao gồm thư mục Publish gốc) ---
+[Pp]ublish/
+*.pubxml
+*.pubxml.user
+*.publishsettings
+
+## --- NuGet ---
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+*.nuget.props
+*.nuget.targets
+
+## --- User / IDE specific ---
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+.vscode/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## --- ASP.NET Core secrets / local configs ---
+appsettings.*.local.json
+secrets.json
+
+## --- Coverage / tools ---
+coverage/
+*.coverage
+*.coveragexml
+
+## --- OS junk ---
+.DS_Store
+Thumbs.db

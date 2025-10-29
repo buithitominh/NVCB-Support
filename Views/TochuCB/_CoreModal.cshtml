@@ -1,0 +1,227 @@
+﻿@model NVCBManagement.Models.PersonCore
+@{
+    Layout = null;
+}
+<div class="modal fade" id="coreModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-info text-white py-2">
+                <h5 class="modal-title"><i class="fas fa-id-card mr-2"></i> Sửa thông tin cơ bản</h5>
+                <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <form id="coreForm" method="post" asp-controller="TochuCB" asp-action="CoreSave">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="IDCBCS" value="@Model.IDCBCS" />
+                <div class="modal-body">
+                    <div id="coreAlert" class="alert alert-danger d-none"></div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label>Số hiệu CAND</label>
+                            <input name="SoHieuCAND" class="form-control" value="@(ViewBag.SoHieuCAND ?? "")" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Ngày sinh</label>
+                            <input type="date" name="NgaySinh" class="form-control" value="@(Model.NgaySinh?.ToString("yyyy-MM-dd"))" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Dân tộc</label>
+                            <input name="DanToc" class="form-control" value="@Model.DanToc" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Nơi sinh</label>
+                            <input name="NoiSinh" class="form-control" value="@Model.NoiSinh" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Quê quán</label>
+                            <input name="QueQuan" class="form-control" value="@Model.QueQuan" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Nơi ở</label>
+                            <input name="NoiO" class="form-control" value="@Model.NoiO" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Tôn giáo</label>
+                            <input name="TonGiao" class="form-control" value="@Model.TonGiao" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Học vấn</label>
+                            <input name="HocVan" class="form-control" value="@Model.HocVan" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Nghiệp vụ CA</label>
+                            <input name="NghiepVuCA" class="form-control" value="@Model.NghiepVuCA" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Chuyên môn</label>
+                            <input name="ChuyenMon" class="form-control" value="@Model.ChuyenMon" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Lý luận CT</label>
+                            <input name="LyLuanCT" class="form-control" value="@Model.LyLuanCT" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ngoại ngữ</label>
+                        <input name="NgoaiNgu" class="form-control" value="@Model.NgoaiNgu" />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label>Ngày vào Đảng (Dự bị)</label>
+                            <input type="date" name="NgayVaoDangDuBi" class="form-control" value="@(Model.NgayVaoDangDuBi?.ToString("yyyy-MM-dd"))" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Ngày vào Đảng (Chính thức)</label>
+                            <input type="date" name="NgayVaoDangChinhThuc" class="form-control" value="@(Model.NgayVaoDangChinhThuc?.ToString("yyyy-MM-dd"))" />
+                        </div>
+                        <div class="form-group">
+                            <label>Tổ chức Đảng kết nạp</label>
+                            <input name="ToChucDangKetNap" class="form-control" value="@Model.ToChucDangKetNap" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label>Ngày vào CAND</label>
+                            <input type="date" name="NgayVaoNganh" class="form-control" value="@(Model.NgayVaoNganh?.ToString("yyyy-MM-dd"))" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Đơn vị tuyển</label>
+                            <input name="DonViTuyen" class="form-control" value="@Model.DonViTuyen" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-3">
+                            <label>Số căn cước</label>
+                            <input name="SoCanCuoc" class="form-control" value="@Model.SoCanCuoc" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Số điện thoại</label>
+                            <input name="DienThoai" class="form-control" value="@Model.DienThoai" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Đào tạo KTNV</label>
+                            <div class="input-group">
+                                <select name="KtnvId" class="form-control js-ref"
+                                        data-cat="KTNV" data-value="@Model.KtnvId"></select>
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-outline-secondary js-ref-add" data-cat="KTNV">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label>Kết luận tiêu chuẩn chính trị</label>
+                            <div class="input-group">
+                                <select name="KetLuanChinhTriId" class="form-control js-ref"
+                                        data-cat="KLCT" data-value="@Model.KetLuanChinhTriId"></select>
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-outline-secondary js-ref-add" data-cat="KLCT">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Quy hoạch</label>
+                            <div class="input-group">
+                                <select name="QuyHoachId" class="form-control js-ref" data-cat="QUYHOACH" data-value="@Model.QuyHoachId"></select>
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-outline-secondary js-ref-add" data-cat="QUYHOACH">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label>Đang đào tạo</label>
+                            <div class="input-group">
+                                <select name="DangDaoTaoId" class="form-control js-ref" data-cat="DANG_DAO_TAO" data-value="@Model.DangDaoTaoId"></select>
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-outline-secondary js-ref-add" data-cat="DANG_DAO_TAO">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Tên gọi khác</label>
+                            <input name="TenGoiKhac" class="form-control" value="@Model.TenGoiKhac" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Thành phần gia đình</label>
+                            <div class="input-group">
+                                <select name="ThanhPhanGiaDinhId" class="form-control js-ref" data-cat="THANH_PHAN_GD" data-value="@Model.ThanhPhanGiaDinhId"></select>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary js-ref-add" type="button" data-cat="THANH_PHAN_GD">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Nghề nghiệp trước khi vào CA</label>
+                            <input name="NgheNghiepTruocCA" class="form-control" value="@Model.NgheNghiepTruocCA" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Ngày vào Đoàn</label>
+                            <input type="date" name="VaoDoanNgay" class="form-control" value="@(Model.VaoDoanNgay?.ToString("yyyy-MM-dd"))" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Nơi kết nạp Đoàn</label>
+                            <input name="VaoDoanNoi" class="form-control" value="@Model.VaoDoanNoi" />
+                        </div>
+                    </div>
+
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Công tác chính</label>
+                            <div class="input-group">
+                                <select name="CongTacChinhId" class="form-control js-ref" data-cat="CONG_TAC_CHINH" data-value="@Model.CongTacChinhId"></select>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary js-ref-add" type="button" data-cat="CONG_TAC_CHINH">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Sức khỏe</label>
+                            <input name="SucKhoe" class="form-control" value="@Model.SucKhoe" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Cân nặng</label>
+                            <input name="CanNang" class="form-control" value="@Model.CanNang" />
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-info"><i class="fas fa-save mr-1"></i> Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/hsnv.app.js"></script>
+}

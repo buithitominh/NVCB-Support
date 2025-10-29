@@ -1,0 +1,213 @@
+﻿@model NVCBManagement.Models.TochuCBSummaryVM
+@{
+    Layout = null;
+    string D(DateTime? d) => d.HasValue ? d.Value.ToString("dd/MM/yyyy") : "—";
+    string M(string? s) => string.IsNullOrWhiteSpace(s) ? "—" : s;
+}
+
+<div class="modal fade" id="resumeModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header bg-primary text-white py-2">
+                <h5 class="modal-title">
+                    <i class="fas fa-file-alt mr-2"></i> TÓM TẮT LÝ LỊCH — @M(Model.Hoten)
+                </h5>
+                <div class="ml-auto">
+                    <button type="button" class="btn btn-sm btn-light d-print-none" onclick="window.print()">
+                        <i class="fas fa-print mr-1"></i> In
+                    </button>
+                    <button type="button" class="close text-white d-print-none" data-dismiss="modal"><span>&times;</span></button>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <style>
+                    .ttl-table th, .ttl-table td {
+                        padding: .4rem .6rem;
+                        vertical-align: top;
+                    }
+
+                    .ttl-table th {
+                        white-space: nowrap;
+                    }
+
+                    .sec-title {
+                        font-weight: 700;
+                        color: #2c7be5;
+                        margin: .75rem 0 .35rem;
+                    }
+
+                    .min-w-120 {
+                        min-width: 120px;
+                    }
+
+                    .border-td td {
+                        border-top: 1px solid #e9ecef;
+                    }
+
+                    .scroll-body {
+                        max-height: 70vh;
+                        overflow: auto;
+                    }
+                </style>
+
+                <div class="scroll-body">
+                    <!-- 1. Thông tin chung -->
+                    <div class="sec-title">1. Thông tin chung</div>
+                    <table class="table table-sm ttl-table">
+                        <tr><th class="min-w-120">Số hiệu CAND</th><td><strong>@M(Model.SoHieuCAND)</strong></td></tr>
+                        <tr><th>Họ và tên</th><td>@M(Model.Hoten)</td></tr>
+                        <tr><th>Ngày sinh</th><td>@D(Model.NgaySinh)</td></tr>
+                        <tr><th>Nơi sinh</th><td>@M(Model.NoiSinh)</td></tr>
+                        <tr><th>Quê quán</th><td>@M(Model.QueQuan)</td></tr>
+                        <tr><th>Nơi ở hiện nay</th><td>@M(Model.NoiOHienNay)</td></tr>
+                        <tr><th>Dân tộc</th><td>@M(Model.DanToc)</td></tr>
+                        <tr><th>Tôn giáo</th><td>@M(Model.TonGiao)</td></tr>
+                        <tr><th>Học vấn</th><td>@M(Model.HocVan)</td></tr>
+                        <tr><th>Nghiệp vụ CA</th><td>@M(Model.NghiepVuCA)</td></tr>
+                        <tr><th>Chuyên môn</th><td>@M(Model.ChuyenMon)</td></tr>
+                        <tr><th>Lý luận CT</th><td>@M(Model.LyLuanCT)</td></tr>
+                        <tr><th>Ngoại ngữ</th><td>@M(Model.NgoaiNgu)</td></tr>
+
+                        <!-- Các trường mở rộng nếu đã thêm trong PersonCore -->
+                        <tr><th>Ngày vào Đảng (dự bị)</th><td>@D(Model.NgayVaoDangDuBi)</td></tr>
+                        <tr><th>Ngày vào Đảng (chính thức)</th><td>@D(Model.NgayVaoDangChinhThuc)</td></tr>
+                        <tr><th>Ngày vào ngành</th><td>@D(Model.NgayVaoNganh)</td></tr>
+                        <tr><th>Đơn vị tuyển</th><td>@M(Model.DonViTuyen)</td></tr>
+                        <tr><th>Đào tạo KTNV</th><td>@M(Model.DaoTaoKTNV)</td></tr>
+                        <tr><th>Kết luận TC chính trị</th><td>@M(Model.KetLuanChinhTri)</td></tr>
+                        <tr><th>Quy hoạch</th><td>@M(Model.QuyHoach)</td></tr>
+                        <tr><th>Số căn cước</th><td>@M(Model.SoCanCuoc)</td></tr>
+                        <tr><th>Số điện thoại</th><td>@M(Model.DienThoai)</td></tr>
+                        <tr><th>Đang đào tạo</th><td>@M(Model.DangDaoTao)</td></tr>
+                    </table>
+
+                    <!-- 15. Đơn vị công tác -->
+                    <div class="sec-title">15. Đơn vị công tác</div>
+                    <table class="table table-sm table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Đội / Đơn vị</th>
+                                <th>Chức vụ</th>
+                                <th>Từ ngày</th>
+                                <th>Đến ngày</th>
+                                <th>Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.UnitRows)
+                            {
+                                <tr class="border-td">
+                                    <td>@M(r.TenDoiOrDonVi)</td>
+                                    <td>@M(r.TenChucVu)</td>
+                                    <td>@D(r.TuNgay)</td>
+                                    <td>@D(r.DenNgay)</td>
+                                    <td>@M(r.GhiChu)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <!-- 27/19. Thăng cấp bậc hàm / hệ số -->
+                    <div class="sec-title">27. Thăng cấp bậc hàm / Hệ số lương</div>
+                    <table class="table table-sm table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Bậc hàm</th>
+                                <th>Hệ số lương</th>
+                                <th>Ngày hiệu lực</th>
+                                <th>Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.RankRows)
+                            {
+                                <tr class="border-td">
+                                    <td>@M(r.BacHam)</td>
+                                    <td>@M(r.HeSoLuong)</td>
+                                    <td>@D(r.NgayHieuLuc)</td>
+                                    <td>@M(r.GhiChu)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <!-- 25. Quá trình đào tạo -->
+                    <div class="sec-title">25. Quá trình đào tạo, bồi dưỡng</div>
+                    <table class="table table-sm table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Trình độ</th>
+                                <th>Hình thức</th>
+                                <th>Trường</th>
+                                <th>Chuyên ngành</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in Model.TrainingRows)
+                            {
+                                <tr class="border-td">
+                                    <td>@D(t.TuNgay) - @D(t.DenNgay)</td>
+                                    <td>@M(t.TrinhDo)</td>
+                                    <td>@M(t.HinhThuc)</td>
+                                    <td>@M(t.Truong)</td>
+                                    <td>@M(t.ChuyenNganh)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="sec-title">28. Khen thưởng (từ bằng khen trở lên)</div>
+                    <table class="table table-sm table-bordered">
+                        <thead class="thead-light">
+                            <tr><th>Tháng/năm</th><th>Hình thức</th><th>Cấp khen thưởng</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.RewardRows)
+                            {
+                                <tr class="border-td"><td>@D(r.ThoiGian)</td><td>@M(r.HinhThuc)</td><td>@M(r.CapKhenThuong)</td></tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="sec-title">29. Kỷ luật</div>
+                    <table class="table table-sm table-bordered">
+                        <thead class="thead-light">
+                            <tr><th>Tháng/năm</th><th>Hình thức</th><th>Nội dung</th><th>Cấp quyết định</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.DisciplineRows)
+                            {
+                                <tr class="border-td"><td>@D(r.ThoiGian)</td><td>@M(r.HinhThuc)</td><td>@M(r.NoiDung)</td><td>@M(r.CapQuyetDinh)</td></tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <!-- 30. Quan hệ gia đình -->
+                    <div class="sec-title">30. Quan hệ gia đình</div>
+                    <table class="table table-sm table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th style="width:130px">Quan hệ</th>
+                                <th>Họ và tên</th>
+                                <th style="width:120px">Năm sinh</th>
+                                <th>Nghề nghiệp, chức vụ, cơ quan, nơi thường trú</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.FamilyRows)
+                            {
+                                <tr class="border-td"><td>@M(r.QuanHe)</td><td>@M(r.HoTen)</td><td>@(r.NamSinh?.ToString() ?? "—")</td><td>@M(r.NgheNghiep)</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-footer d-print-none">
+                <button type="button" class="btn btn-light" data-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>

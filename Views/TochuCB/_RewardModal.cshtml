@@ -1,0 +1,64 @@
+﻿@model NVCBManagement.Models.PersonReward
+@{
+    Layout = null; var id = (int)ViewBag.IDCBCS;
+	var isEdit = Model?.RewardId > 0;
+}
+
+<div class="modal fade" id="rewardModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-primary text-white py-2">
+                <h6 class="modal-title"><i class="fas fa-award mr-1"></i> @((isEdit ? "Sửa khen thưởng" : "Thêm khen thưởng"))</h6>
+                <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <form class="js-ajax-form" method="post" asp-action="RewardSave" asp-controller="TochuCB">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="RewardId" value="@Model.RewardId" />
+                <input type="hidden" name="IDCBCS" value="@id" />
+                <div class="modal-body">
+                    <div class="alert alert-danger d-none js-alert"></div>
+
+                    <div class="form-group">
+                        <label>Tháng / ngày</label>
+                        <input type="date" name="ThoiGian" class="form-control"
+                               value="@(Model?.ThoiGian?.ToString("yyyy-MM-dd"))" />
+                    </div>
+                    <div class="form-group">
+                        <label>Hình thức</label>
+                        <input name="HinhThuc" class="form-control" value="@Model?.HinhThuc" />
+                    </div>
+                    <div class="form-group">
+                        <label>Cấp khen thưởng</label>
+                        <input name="CapKhenThuong" class="form-control" value="@Model?.CapKhenThuong" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">File đính kèm (PDF)</label>
+                        <input type="file" name="attachFile" accept="application/pdf" class="form-control" />
+                    </div>
+
+                    @if (Model.AttachmentId != null)
+                    {
+                        <div class="d-flex align-items-center gap-3">
+                            <a class="link-primary" target="_blank"
+                               href="@Url.Action("DegreePreview", "TochuCB", new { id = Model.AttachmentId })">
+                                Xem file hiện tại
+                            </a>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="removeFile" value="true" id="rmfile">
+                                <label class="form-check-label" for="rmfile">Xoá file</label>
+                            </div>
+                        </div>
+                    }
+                    <input type="hidden" name="attachmentId" value="@(Model.AttachmentId?.ToString())" />
+
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-light" data-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>@((isEdit ? "Lưu thay đổi" : "Thêm"))</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>$('#rewardModal').modal('show');</script>

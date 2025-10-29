@@ -1,0 +1,258 @@
+﻿@model NVCBManagement.Models.HSNV
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h3>Thông tin chi tiết hồ sơ <b>@Model.NOIDUNG</b></h3>
+<table class="table table-sm">
+    <tr><th width="15%">Số ĐK</th><td><b>@Model.SODK/@Model.NAMDK</b></td></tr>
+    <tr><th>Loại hồ sơ</th><td>@Model.LoaiHS.TENLOAI</td></tr>
+    <tr><th>Ngày lập</th><td>@($"{Model.NGAYLAP:dd/MM/yyyy}")</td></tr>
+    <tr><th>Cán bộ</th><td>@Model.CBCS?.Hoten</td></tr>
+    <tr><th>Đội</th><td>@Model.DOI?.TenDoi</td></tr>
+</table>
+
+<div class="mb-3">
+    <button class="btn btn-sm btn-secondary" data-toggle="modal" data-target="#editHSNVModal">
+        <i class="fas fa-edit"></i> Sửa HSNV
+    </button>
+</div>
+
+@if (Model.Details?.Any() == true)
+{
+    <table class="table table-bordered table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th width="3%">Tập</th>
+                <th width="40%">Trích yếu tập</th>
+                <th>Cán bộ lập</th>
+                <th>Ngày lập</th>
+                <th>Số kết thúc</th>
+                <th>Ngày kết thúc</th>
+                <th>Ngày nộp lưu</th>
+                <th width="12%">Tình trạng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model.Details.OrderBy(x => x.TAP))
+            {
+                var editId = $"edit-{d.SODK}-{d.NAMDK}-{d.TAP}";
+                var endId = $"end-{d.SODK}-{d.NAMDK}-{d.TAP}";
+                var nopId = $"nop-{d.SODK}-{d.NAMDK}-{d.TAP}";
+                var tinh = d.TinhtrangHS?.TINHTRANG ?? "";
+
+                <tr>
+                    <td class="align-middle">@d.TAP</td>
+                    <td class="align-middle">
+                        <!-- Anchor ẩn: Edit (đã mã hoá) -->
+                        <encrypted-anchor id="@editId"
+                                          asp-controller="HSNV"
+                                          asp-action="DetailForEdit"
+                                          asp-route-sodk="@d.SODK"
+                                          asp-route-namdk="@d.NAMDK"
+                                          asp-route-tap="@d.TAP"
+                                          class="d-none"></encrypted-anchor>
+
+                        <a href="javascript:void(0)"
+                           class="js-edit-detail"
+                           title="Sửa trích yếu tập"
+                           data-href="#@editId">
+                            @(string.IsNullOrWhiteSpace(d.NOIDUNG) ? "— (Chưa nhập) —" : d.NOIDUNG)
+                        </a>
+                    </td>
+                    <td class="align-middle">@d.CBCS?.Hoten</td>
+                    <td class="align-middle">@(d.NGAYLAP?.ToString("dd/MM/yyyy"))</td>
+                    <td class="align-middle">@(((d.SOLUU ?? 0) == 0 && (d.NAMLUU ?? 0) == 0) ? "" : $"{d.SOLUU}/{d.NAMLUU}")</td>
+                    <td class="align-middle">@(d.NGAYKETTHUC?.ToString("dd/MM/yyyy"))</td>
+                    <td class="align-middle">@(d.NGAYNOPLUU?.ToString("dd/MM/yyyy"))</td>
+                    <td class="align-middle text-right">
+                        <!-- Anchors ẩn: End/Nop confirm (đã mã hoá) -->
+                        <encrypted-anchor id="@endId"
+                                          asp-controller="HSNV"
+                                          asp-action="EndDetailConfirm"
+                                          asp-route-sodk="@d.SODK"
+                                          asp-route-namdk="@d.NAMDK"
+                                          asp-route-tap="@d.TAP"
+                                          class="d-none"></encrypted-anchor>
+
+                        <encrypted-anchor id="@nopId"
+                                          asp-controller="HSNV"
+                                          asp-action="NopLuuConfirm"
+                                          asp-route-sodk="@d.SODK"
+                                          asp-route-namdk="@d.NAMDK"
+                                          asp-route-tap="@d.TAP"
+                                          class="d-none"></encrypted-anchor>
+
+                        @if (d.IDTINHTRANG == 1)
+                        {
+                            <button type="button"
+                                    class="btn btn-sm btn-warning js-end"
+                                    title="Kết thúc tập"
+                                    data-href="#@endId"
+                                    data-sodk="@d.SODK"
+                                    data-namdk="@d.NAMDK"
+                                    data-tap="@d.TAP"
+                                    data-loai="@Model.IDLOAIHS">
+                                <i class="fas fa-flag-checkered mr-1"></i> Kết thúc
+                            </button>
+                        }
+                        else if (d.IDTINHTRANG == 2)
+                        {
+                            <button type="button"
+                                    class="btn btn-sm btn-primary js-nopluu"
+                                    title="Nộp lưu"
+                                    data-href="#@nopId"
+                                    data-sodk="@d.SODK"
+                                    data-namdk="@d.NAMDK"
+                                    data-tap="@d.TAP">
+                                <i class="fas fa-archive mr-1"></i> Nộp lưu
+                            </button>
+                        }
+                        else if (d.IDTINHTRANG == 3)
+                        {
+                            <span class="badge badge-success">
+                                <i class="fas fa-check mr-1"></i> Hồ sơ nộp lưu
+                            </span>
+                        }
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Chưa có chi tiết tập nào.</div>
+}
+
+<div class="mb-3">
+    <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#createDetailModal">
+        <i class="fas fa-plus-circle"></i> Thêm tập
+    </button>
+</div>
+
+@* Modals/partials sẵn có *@
+@await Html.PartialAsync("~/Views/HSNV/CreateDetailModal.cshtml", Model)
+@await Html.PartialAsync("~/Views/HSNV/EndDetailModal.cshtml")   @* modal kết thúc tự động (IDLOAIHS = 1) *@
+@await Html.PartialAsync("~/Views/HSNV/NopLuuModal.cshtml")
+@await Html.PartialAsync("~/Views/HSNV/EditHSNVModal.cshtml", Model)
+@await Html.PartialAsync("~/Views/HSNV/EndHSNV.cshtml")
+
+@* Modal kết thúc NHẬP TAY (cho IDLOAIHS ≠ 1) *@
+<div class="modal fade" id="endDetailManualModal" tabindex="-1" role="dialog" aria-labelledby="endDetailManualLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-info text-white py-2">
+                <h5 class="modal-title" id="endDetailManualLabel">
+                    <i class="fas fa-edit mr-2"></i> Kết thúc tập (nhập tay)
+                </h5>
+                <button type="button" class="close" data-dismiss="modal"><span>×</span></button>
+            </div>
+            <div class="modal-body">
+                <div id="endDetailManualAlert" class="alert alert-danger d-none mb-2"></div>
+
+                <form id="endDetailManualForm" method="post" asp-action="EndDetailManual" asp-controller="HSNV">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="sodk" id="manSodk" />
+                    <input type="hidden" name="namdk" id="manNamdk" />
+                    <input type="hidden" name="tap" id="manTap" />
+
+                    <div class="form-group mb-2">
+                        <label class="small font-weight-bold">Số kết thúc</label>
+                        <input type="number" min="1" class="form-control" name="soKT" id="txtSoKT" />
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label class="small font-weight-bold">Ngày kết thúc</label>
+                        <input type="date" class="form-control" name="ngayKetThuc" id="dtNgayKT" />
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label class="small font-weight-bold">Ngày nộp lưu (tuỳ chọn)</label>
+                        <input type="date" class="form-control" name="ngayNopLuu" id="dtNgayNop" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                <button type="submit" form="endDetailManualForm" class="btn btn-info">
+                    <i class="fas fa-save mr-1"></i> Lưu
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ROUTES: fallback để JS đọc URL đã mã hoá nếu thiếu anchor theo dòng -->
+<encrypted-anchor id="route-endconfirm" asp-action="EndDetailConfirm" asp-controller="HSNV" class="d-none"></encrypted-anchor>
+<encrypted-anchor id="route-nopconfirm" asp-action="NopLuuConfirm" asp-controller="HSNV" class="d-none"></encrypted-anchor>
+
+<!-- DEFAULTS: đưa IDCBCS/IDDOI của HSNV sang JS để pre-select trong modal tạo -->
+<div id="defaults" data-idcbcs="@Model?.IDCBCS" data-iddoi="@Model?.IDDOI"></div>
+
+<!-- Modal sửa chi tiết -->
+<div class="modal fade" id="editDetailModal" tabindex="-1" role="dialog" aria-labelledby="editDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-secondary text-white py-2">
+                <h5 class="modal-title" id="editDetailLabel"><i class="fas fa-edit mr-2"></i> Sửa tập hồ sơ</h5>
+                <button type="button" class="close text-white" data-dismiss="modal"><span>×</span></button>
+            </div>
+
+            <form id="editDetailForm" method="post" asp-action="UpdateDetail" asp-controller="HSNV">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="SODK" id="edSodk" />
+                <input type="hidden" name="NAMDK" id="edNamdk" />
+                <input type="hidden" name="TAP" id="edTap" />
+
+                <div class="modal-body">
+                    <div id="editDetailAlert" class="alert alert-danger d-none mb-2"></div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label class="small font-weight-bold">Đội</label>
+                            <select class="form-control" name="IDDOI" id="edDOI"
+                                    asp-items="@(ViewBag.DoiList as IEnumerable<SelectListItem>)">
+                                <option value="">-- chọn --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label class="small font-weight-bold">Cán bộ</label>
+                            <select class="form-control" name="IDCBCS" id="edCBCS"
+                                    asp-items="@(ViewBag.CBCSList as IEnumerable<SelectListItem>)">
+                                <option value="">-- chọn --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="small font-weight-bold">Trích yếu tập</label>
+                        <textarea class="form-control" rows="2" name="NOIDUNG" id="edNoiDung"
+                                  placeholder="Trích yếu nội dung tập..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-secondary"><i class="fas fa-save mr-1"></i> Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Route CBCS theo đội (JS dùng để nạp CBCS theo đội) -->
+<encrypted-anchor id="route-cbcs"
+                  asp-controller="CBCS"
+                  asp-action="CBCSByDoi"
+                  class="d-none"></encrypted-anchor>
+
+@section Scripts {
+    <script src="~/js/hsnv.app.js" asp-append-version="true"></script>
+}

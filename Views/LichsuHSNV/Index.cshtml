@@ -1,0 +1,93 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<NVCBManagement.Models.LichsuHSNV>
+
+@{
+    ViewData["Title"] = "Log";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h1>Log</h1>
+</hr>
+<table class="table table-bordered table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th style="width: 200px;">Ngày</th>
+            <th>Lịch sử</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ngay)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Lichsu)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+@using Microsoft.AspNetCore.Routing
+@{
+    // Lấy toàn bộ query hiện tại (trừ "page") để giữ khi bấm phân trang
+    var query = Context.Request.Query;
+    var preserved = new RouteValueDictionary();
+    foreach (var kv in query)
+    {
+        if (!string.Equals(kv.Key, "page", StringComparison.OrdinalIgnoreCase))
+            preserved[kv.Key] = kv.Value.ToString();
+    }
+
+    string BuildUrl(int page)
+    {
+        var rv = new RouteValueDictionary(preserved) { ["page"] = page };
+        // Nếu Index của controller hiện tại:
+        return Url.Action("Index", rv)!;
+        // Nếu cần controller cụ thể: return Url.Action("Index", "Doi", rv)!;
+    }
+
+    var opts = new PagedListRenderOptions
+            {
+        // Hiển thị các nút điều hướng
+                DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                DisplayLinkToIndividualPages = true,
+
+        // Số trang ở giữa
+                MaximumPageNumbersToDisplay = 3,
+
+        // Bootstrap 5 classes
+                UlElementClasses = new[] { "pagination", "pagination-sm", "justify-content-center", "mb-0" },
+                LiElementClasses = new[] { "page-item" },
+                PageClasses = new[] { "page-link" },
+                ActiveLiElementClass = "active",
+                //DisabledLiElementClass = "disabled",
+
+        // Ký hiệu chấm lửng
+                EllipsesFormat = "…",
+
+        // Nhãn nút
+                LinkToFirstPageFormat = "« Đầu",
+                LinkToPreviousPageFormat = "‹ Trước",
+                LinkToNextPageFormat = "Sau ›",
+                LinkToLastPageFormat = "Cuối »",
+
+        // Ẩn nếu chỉ có 1 trang
+                Display = PagedListDisplayMode.IfNeeded
+            };
+}
+<div class="card-footer bg-white">
+    <nav aria-label="Pagination">
+        @Html.PagedListPager(
+                 Model,
+                 page => BuildUrl(page),
+                 opts
+                 )
+    </nav>
+</div>

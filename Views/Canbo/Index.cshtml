@@ -1,0 +1,168 @@
+﻿@{
+    ViewData["Title"] = "Danh sách hồ sơ";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var here = Context?.Request?.Path + Context?.Request?.QueryString;
+}
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="tblHSNV" class="table table-bordered table-hover" width="100%">
+                <thead class="thead-dark">
+                    <tr>
+                        <th style="width:32px;"></th>       
+                        <th>Số ĐK</th>
+                        <th>Năm ĐK</th>
+                        <th>Ngày lập</th>
+                        <th>Loại hồ sơ</th>
+                        <th>Cán bộ</th>
+                        <th>Đội</th>
+                        <th>Số tập</th>
+                        <th>Trích yếu</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <!-- DataTables (SB Admin 2 style) -->
+    <link rel="stylesheet" href="~/vendor/datatables/dataTables.bootstrap4.min.css" />
+}
+
+@section Scripts {
+    <script src="~/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <style>
+        .badge-status {
+            font-size: .75rem;
+            font-weight: 600;
+        }
+
+        .badge-pill {
+            border-radius: 10rem;
+            padding: .4rem .6rem;
+        }
+
+        .badge-status i {
+            margin-right: .25rem;
+        }
+    </style>
+    <script>
+        (function () {
+            function statusBadge(txt){
+                      var t = (txt || '').toLowerCase();
+                      var cls = 'badge-secondary', icon = 'fa-circle';
+                      if (t.includes('hiện hành'))         { cls = 'badge-info';     icon = 'fa-play'; }
+                      else if (t.includes('chưa nộp lưu')) { cls = 'badge-warning';  icon = 'fa-clock'; }
+                      else if (t.includes('nộp lưu'))      { cls = 'badge-success';  icon = 'fa-archive'; }
+                      else if (t.includes('kết thúc'))     { cls = 'badge-dark';     icon = 'fa-flag-checkered'; }
+                      return '<span class="badge badge-pill badge-status '+cls+'"><i class="fas '+icon+'"></i>'+ (txt || '') +'</span>';
+                    }
+
+                    function escapeHtml(s){ return $('<div>').text(s || '').html(); }
+
+                    function formatChild(sodk, cb) {
+          $.get('@Url.Action("HSNVDetailsData", "Canbo")', { sodk: sodk })
+            .done(function (res) {
+              if (!res || !res.ok) { cb('<div class="p-2 text-danger">Không tải được chi tiết.</div>'); return; }
+              if (!res.items || !res.items.length) { cb('<div class="p-2">Chưa có chi tiết.</div>'); return; }
+
+              var rows = res.items.map(function (x) {
+                var sokt = (x.sokt && x.sokt !== "0/0") ? x.sokt : "";
+                return '<tr>'
+                  + '<td class="text-center">' + x.tap + '</td>'
+                  + '<td>' + escapeHtml(x.noidung) + '</td>'
+                  + '<td>' + escapeHtml(x.cbcs) + '</td>'
+                  + '<td class="text-nowrap">' + (x.ngaylap || '') + '</td>'
+                  + '<td class="text-nowrap">' + (sokt || '') + '</td>'
+                  + '<td class="text-nowrap">' + (x.ngaykt || '') + '</td>'
+                  + '<td class="text-nowrap">' + (x.nopluu || '') + '</td>'
+                  + '<td>' + statusBadge(x.tinhtrang) + '</td>'   // <— tô màu ở đây
+                  + '</tr>';
+              }).join('');
+
+              var html =
+                '<div class="p-2">'
+                + '<table class="table table-sm table-striped mb-0">'
+                + '<thead><tr>'
+                + '<th style="width:60px;">Tập</th>'
+                + '<th>Trích yếu tập</th>'
+                + '<th>Cán bộ lập</th>'
+                + '<th>Ngày lập</th>'
+                + '<th>Số kết thúc</th>'
+                + '<th>Ngày kết thúc</th>'
+                + '<th>Ngày nộp lưu</th>'
+                + '<th>Tình trạng</th>'
+                + '</tr></thead><tbody>'
+                + rows
+                + '</tbody></table>'
+                + '</div>';
+
+              cb(html);
+            })
+            .fail(function(){ cb('<div class="p-2 text-danger">Lỗi khi tải chi tiết.</div>'); });
+        }
+
+            var table = $('#tblHSNV').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: '@Url.Action("HSNVData", "Canbo")',
+                    type: 'GET'
+                },
+                order: [[1, 'desc']], // SODK desc
+                columns: [
+                    {
+                        data: null,
+                        orderable: false,
+                        className: 'text-center align-middle details-control',
+                        defaultContent: '<a href="javascript:void(0)" title="Xem tập"><i class="fas fa-plus-circle text-primary"></i></a>'
+                    },
+                    { data: 'sodk' },
+                    { data: 'namdk' },
+                    { data: 'ngaylap' },
+                    { data: 'loai' },
+                    { data: 'cbcs' },
+                    { data: 'doi' },
+                    { data: 'tapCount', className: 'text-right' },
+                    { data: 'noidung'},
+                ],
+                language: {
+                    processing:   "Đang xử lý...",
+                    search:       "Tìm:",
+                    lengthMenu:   "Hiển thị _MENU_ dòng",
+                    info:         "Hiển thị _START_ - _END_ / _TOTAL_",
+                    infoEmpty:    "Không có dữ liệu",
+                    infoFiltered: "(lọc từ _MAX_ dòng)",
+                    paginate: { first: "Đầu", last: "Cuối", next: "›", previous: "‹" },
+                    zeroRecords:  "Không tìm thấy kết quả"
+                }
+            });
+
+            // Toggle child rows
+            $('#tblHSNV tbody').on('click', 'td.details-control', function () {
+                var tr = $(this).closest('tr');
+                var row = table.row(tr);
+
+                if (row.child.isShown()) {
+                    row.child.hide();
+                    tr.removeClass('shown');
+                    $(this).find('i').removeClass('fa-minus-circle text-danger').addClass('fa-plus-circle text-primary');
+                } else {
+                    // load details rồi mở
+                    $(this).find('i').removeClass('fa-plus-circle text-primary').addClass('fa-spinner fa-spin');
+                    formatChild(row.data().sodk, function (html) {
+                        row.child(html).show();
+                        tr.addClass('shown');
+                        // đổi icon
+                        var i = tr.find('td.details-control i');
+                        i.removeClass('fa-spinner fa-spin').addClass('fa-minus-circle text-danger');
+                    });
+                }
+            });
+        })();
+    </script>
+}

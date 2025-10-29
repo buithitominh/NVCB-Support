@@ -1,0 +1,29 @@
+﻿@model NVCBManagement.Models.Doi
+
+@{
+    ViewData["Title"] = "";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var back = (string)ViewBag.ReturnUrl ?? Url.Action("Index", "Doi");
+}
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" asp-controller="Doi" asp-route-returnUrl="@back">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IDDOI" />
+            <div class="form-group">
+                <label asp-for="TenDoi" class="control-label">Tên đội</label>
+                <input asp-for="TenDoi" class="form-control" />
+                <span asp-validation-for="TenDoi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <encrypted-anchor asp-controller="Doi" asp-action="Index" asp-route-returnUrl="@back">Back to List</encrypted-anchor>
+</div>

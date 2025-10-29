@@ -1,0 +1,66 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model NVCBManagement.Models.HSNV
+
+<div class="modal fade" id="createDetailModal" tabindex="-1" role="dialog" aria-labelledby="createDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-primary text-white py-2">
+                <h5 class="modal-title" id="createDetailLabel"><i class="fas fa-folder-plus mr-2"></i>Thêm chi tiết hồ sơ</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close"><span>×</span></button>
+            </div>
+
+            <form id="createDetailForm" method="post" asp-action="CreateDetail" asp-controller="HSNV">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="SODK" value="@Model.SODK" />
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="small font-weight-bold">Đội</label>
+                                <select class="form-control" name="IDDOI" asp-items="@(ViewBag.DoiList as IEnumerable<SelectListItem>)">
+                                    <option value="">-- chọn --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="small font-weight-bold">Cán bộ phụ trách</label>
+                                <select class="form-control" name="IDCBCS" asp-items="@(ViewBag.CBCSList as IEnumerable<SelectListItem>)">
+                                    <option value="">-- chọn --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="small font-weight-bold">Ngày lập</label>
+                                <input class="form-control" type="date" name="NGAYLAP" value="@(DateTime.Now.ToString("yyyy-MM-dd"))" />
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-group mb-1">
+                                <label class="small font-weight-bold">Trích yếu tập</label>
+                                <textarea class="form-control" rows="3" name="NOIDUNG" placeholder="Trích yếu nội dung tập..."></textarea>
+                            </div>
+                            <small class="text-muted">Tập mới sẽ là: <b>@ViewBag.NextTap</b> (tự động xác định khi lưu).</small>
+                        </div>
+                    </div>
+
+                    <div id="createDetailAlert" class="alert alert-danger d-none mt-3"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<a id="route-cbcs"
+   asp-controller="CBCS"
+   asp-action="CBCSByDoi"
+   class="d-none"></a>

@@ -1,0 +1,86 @@
+﻿@{
+    Layout = null;
+    var id = (int)ViewBag.IDCBCS;
+}
+<div class="modal fade" id="unitModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-primary text-white py-2">
+                <h5 class="modal-title"><i class="fas fa-people-arrows mr-2"></i> Thêm đơn vị công tác</h5>
+                <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <form id="unitForm" method="post" asp-action="UnitHistoryAdd" asp-controller="TochuCB">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="idcbcs" value="@id" />
+
+                <div class="modal-body">
+                    <div id="unitAlert" class="alert alert-danger d-none"></div>
+
+                    <div class="form-group">
+                        <label class="small font-weight-bold">Loại đơn vị</label>
+                        <div class="custom-control custom-radio">
+                            <input type="radio" id="opt-internal" name="optType" class="custom-control-input" checked>
+                            <label class="custom-control-label" for="opt-internal">Trong cơ quan (Đội)</label>
+                        </div>
+                        <div class="custom-control custom-radio">
+                            <input type="radio" id="opt-external" name="optType" class="custom-control-input">
+                            <label class="custom-control-label" for="opt-external">Đơn vị ngoài cơ quan</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group js-internal">
+                        <label>Đội</label>
+                        <select name="iddoi" class="form-control"
+                                asp-items="(IEnumerable<SelectListItem>)ViewBag.DoiList">
+                            <option value="">-- chọn --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group js-external d-none">
+                        <label>Đơn vị ngoài</label>
+                        <div class="input-group">
+                            <select name="iddonvi" class="form-control js-donvi">
+                                <option value="">-- chọn --</option>
+                            </select>
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-secondary js-donvi-add" type="button" title="Thêm đơn vị">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chức vụ</label>
+                        <select name="idchucvu" class="form-control"
+                                asp-items="(IEnumerable<SelectListItem>)ViewBag.ChucVuList">
+                            <option value="">-- chọn --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Từ ngày</label>
+                            <input type="date" name="fromDate" class="form-control" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Đến ngày</label>
+                            <input type="date" name="toDate" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ghi chú</label>
+                        <input type="text" name="note" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

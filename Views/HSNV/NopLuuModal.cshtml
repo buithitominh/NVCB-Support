@@ -1,0 +1,33 @@
+﻿<div class="modal fade" id="nopLuuModal" tabindex="-1" role="dialog" aria-labelledby="nopLuuLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-primary text-white py-2">
+                <h5 class="modal-title" id="nopLuuLabel"><i class="fas fa-archive mr-2"></i> Xác nhận nộp lưu</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>×</span></button>
+            </div>
+            <div class="modal-body">
+                <div id="nopLuuAlert" class="alert alert-danger d-none mb-2"></div>
+
+                <p class="mb-2"><b>Số ĐK/Năm ĐK/Tập:</b> <span id="lblNopInfo"></span></p>
+
+                <form id="nopLuuForm" method="post" asp-controller="HSNV" asp-action="NopLuu">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="sodk" id="hdNopSodk" />
+                    <input type="hidden" name="namdk" id="hdNopNamdk" />
+                    <input type="hidden" name="tap" id="hdNopTap" />
+
+                    <div class="form-group mb-0">
+                        <label class="small font-weight-bold">Ngày nộp lưu</label>
+                        <input type="date" class="form-control" name="ngayNopLuu" id="ipNgayNop" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" id="btnNopConfirm">
+                    <i class="fas fa-check mr-1"></i> Xác nhận nộp lưu
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

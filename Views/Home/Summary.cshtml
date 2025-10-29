@@ -1,0 +1,221 @@
+﻿@model HomeSummaryFilterVM
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    ViewData["Title"] = "TCCB";
+}
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <form asp-action="Summary" asp-controller="Home" method="get" id="filterForm">
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    <label>Từ khoá (họ tên)</label>
+                    <input name="q" value="@Model.q" class="form-control" placeholder="Nhập họ tên cần tìm..." />
+                </div>
+
+                <div class="form-group col-md-3">
+                    <label>Đội</label>
+                    <select name="doi" class="form-control">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var it in Model.DoiList)
+                        {
+                            <option value="@it.Value" selected="@(it.Selected ? "selected" : null)">@it.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group col-md-3">
+                    <label>Chức vụ</label>
+                    <select name="chucvu" class="form-control">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var it in Model.ChucVuList)
+                        {
+                            <option value="@it.Value" selected="@(it.Selected ? "selected" : null)">@it.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group col-md-3">
+                    <label>Nghiệp vụ Công an</label>
+                    <input name="NghiepvuCA" value="@Model.NghiepVuCA" class="form-control" placeholder="VD: ANND, KTHC..." />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    <label>ĐT Kỹ thuật nghiệp vụ</label>
+                    <select name="DaoTaoKTNVId" class="form-control">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var it in Model.DaoTaoKTNVList)
+                        {
+                            <option value="@it.Value" selected="@(it.Selected ? "selected" : null)">@it.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group col-md-3">
+                    <label>Quy hoạch</label>
+                    <select name="QuyHoachId" class="form-control">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var it in Model.QuyHoachList)
+                        {
+                            <option value="@it.Value" selected="@(it.Selected ? "selected" : null)">@it.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group col-md-3">
+                    <label>Kết luận chính trị</label>
+                    <select name="KetLuanChinhTriId" class="form-control">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var it in Model.KetLuanChinhTriList)
+                        {
+                            <option value="@it.Value" selected="@(it.Selected ? "selected" : null)">@it.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group col-md-3">
+                    <label>Chuyên ngành đào tạo</label>
+                    <input name="ChuyenNganh" value="@Model.ChuyenNganh" class="form-control" placeholder="VD: ĐTHS, CNTT..." />
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <button class="btn btn-primary mr-2" type="submit"><i class="fa fa-search mr-1"></i>Tìm kiếm</button>
+                <a class="btn btn-outline-secondary" asp-action="Summary" asp-controller="Home">Bỏ lọc</a>
+                <div class="ml-auto text-muted">
+                    @Model.Total cán bộ · Trang @Model.Page/@Model.TotalPages
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-sm table-striped mb-0">
+            <thead class="thead-light">
+                <tr>
+                    <th>Họ tên</th>
+                    <th style="width: 22%">Đội</th>
+                    <th style="width: 22%">Chức vụ</th>
+                    <th style="width: 110px" class="text-right"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Items?.Any() == true)
+                {
+                    foreach (var item in Model.Items.OrderBy(x => x.TenDoi).ThenBy(x => x.IDCHUCVU).ThenBy(x => x.Hoten))
+                    {
+                        <tr>
+                            <td>@item.Hoten</td>
+                            <td>@item.TenDoi</td>
+                            <td>@item.TenChucVu</td>
+                            <td class="text-right">
+                                <encrypted-anchor class="btn btn-primary btn-sm"
+                                                  asp-action="ExportSummaryDocx"
+                                                  asp-controller="TochuCB"
+                                                  asp-route-id="@item.IDCBCS"
+                                                  target="_blank">
+                                    Tóm tắt lý lịch
+                                </encrypted-anchor>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="4" class="text-center text-muted py-4">Không có dữ liệu phù hợp.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @* Phân trang *@
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="border-top">
+            <ul class="pagination pagination-sm m-2 mb-3">
+                @{
+                    var route = new
+                    {
+                        q = Model.q,
+                        doi = Model.DoiId,
+                        chucvu = Model.ChucVuId,
+                        DaoTaoKTNVId = Model.DaoTaoKTNVId,
+                        NghiepVuCA = Model.NghiepVuCA,
+                        QuyHoachId = Model.QuyHoachId,
+                        KetLuanChinhTriId = Model.KetLuanChinhTriId,
+                        ChuyenNganh = Model.ChuyenNganh
+                    };
+                }
+                <li class="page-item @(Model.Page == 1 ? "disabled" : null)">
+                    <encrypted-anchor class="page-link"
+                       asp-action="Summary" asp-controller="Home"
+                       asp-route-page="@(Model.Page - 1)"
+                       asp-route-q="@Model.q"
+                       asp-route-doi="@Model.DoiId"
+                       asp-route-chucvu="@Model.ChucVuId"
+                       asp-route-DaoTaoKTNVId="@Model.DaoTaoKTNVId"
+                                      asp-route-NghiepvuCA="@Model.NghiepVuCA"
+                       asp-route-QuyHoachId="@Model.QuyHoachId"
+                       asp-route-KetLuanChinhTriId="@Model.KetLuanChinhTriId"
+                                      asp-route-ChuyenNganh="@Model.ChuyenNganh">«</encrypted-anchor>
+                </li>
+
+                @for (int p = 1; p <= Model.TotalPages; p++)
+                {
+                    <li class="page-item @(p == Model.Page ? "active" : null)">
+                        <encrypted-anchor class="page-link"
+                           asp-action="Summary" asp-controller="Home"
+                           asp-route-page="@p"
+                           asp-route-q="@Model.q"
+                           asp-route-doi="@Model.DoiId"
+                           asp-route-chucvu="@Model.ChucVuId"
+                           asp-route-DaoTaoKTNVId="@Model.DaoTaoKTNVId"
+                                          asp-route-NghiepVuCA="@Model.NghiepVuCA"
+                           asp-route-QuyHoachId="@Model.QuyHoachId"
+                           asp-route-KetLuanChinhTriId="@Model.KetLuanChinhTriId"
+                           asp-route-ChuyenNganh="@Model.ChuyenNganh">@p</encrypted-anchor>
+                    </li>
+                }
+
+                <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : null)">
+                    <encrypted-anchor class="page-link"
+                       asp-action="Summary" asp-controller="Home"
+                       asp-route-page="@(Model.Page +1)"
+                       asp-route-q="@Model.q"
+                       asp-route-doi="@Model.DoiId"
+                       asp-route-chucvu="@Model.ChucVuId"
+                       asp-route-DaoTaoKTNVId="@Model.DaoTaoKTNVId"
+                                      asp-route-NghiepVuCA="@Model.NghiepVuCA"
+                       asp-route-QuyHoachId="@Model.QuyHoachId"
+                       asp-route-KetLuanChinhTriId="@Model.KetLuanChinhTriId"
+                                      asp-route-ChuyenNganh="@Model.ChuyenNganh">»</encrypted-anchor>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>
+
+@* Bootstrap Modal trống – nội dung sẽ được nạp qua AJAX *@
+<div class="modal fade" id="resumeModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title"><i class="fa fa-id-card-o mr-1"></i> Tóm tắt hồ sơ CBCS</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Đóng">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center text-muted py-5">Đang tải...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+        <<script src="~/js/hsnv.app.js"></script>
+}

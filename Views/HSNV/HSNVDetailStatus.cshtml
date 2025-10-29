@@ -1,0 +1,45 @@
+﻿@model NVCBManagement.Models.HSNVDetails
+@{
+    var endId = $"end-{Model.SODK}-{Model.NAMDK}-{Model.TAP}";
+    var nopId = $"nop-{Model.SODK}-{Model.NAMDK}-{Model.TAP}";
+    var editId = $"edit-{Model.SODK}-{Model.NAMDK}-{Model.TAP}";
+}
+
+<!-- anchors ẩn (URL đã mã hóa + tham số) -->
+<encrypted-anchor id="@endId"
+                  asp-controller="HSNV" asp-action="EndDetailConfirm"
+                  asp-route-sodk="@Model.SODK" asp-route-namdk="@Model.NAMDK" asp-route-tap="@Model.TAP"
+                  class="d-none"></encrypted-anchor>
+
+<encrypted-anchor id="@nopId"
+                  asp-controller="HSNV" asp-action="NopLuuConfirm"
+                  asp-route-sodk="@Model.SODK" asp-route-namdk="@Model.NAMDK" asp-route-tap="@Model.TAP"
+                  class="d-none"></encrypted-anchor>
+
+<encrypted-anchor id="@editId"
+                  asp-controller="HSNV" asp-action="DetailForEdit"
+                  asp-route-sodk="@Model.SODK" asp-route-namdk="@Model.NAMDK" asp-route-tap="@Model.TAP"
+                  class="d-none"></encrypted-anchor>
+
+    @* giữ lại các nút Kết thúc / Nộp lưu như trước *@
+    @if (Model.TinhtrangHS?.TINHTRANG == "Hồ sơ hiện hành")
+    {
+        <button type="button"
+                class="btn btn-warning btn-sm js-end"
+                data-href="#@endId"
+            data-sodk="@Model.SODK" data-namdk="@Model.NAMDK" data-tap="@Model.TAP">
+            <i class="fas fa-flag-checkered mr-1"></i> Kết thúc
+        </button>
+    }
+    else if (Model.TinhtrangHS?.TINHTRANG == "Hồ sơ chưa nộp lưu")
+    {
+        <a href="javascript:void(0)" class="btn btn-link p-0 js-nopluu"
+           data-href="#@nopId"
+           data-sodk="@Model.SODK" data-namdk="@Model.NAMDK" data-tap="@Model.TAP">
+            Hồ sơ chưa nộp lưu
+        </a>
+    }
+    else
+    {
+        <span class="badge badge-success">@Model.TinhtrangHS?.TINHTRANG</span>
+    }

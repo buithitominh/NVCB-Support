@@ -1,0 +1,124 @@
+﻿@using Microsoft.AspNetCore.WebUtilities
+@model NVCBManagement.Models.TochuCBIndexVM
+
+@{
+    ViewData["Title"] = "Tổ chức – Cán bộ";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var path = Context.Request.Path; // /c/<token>
+    var qs = QueryHelpers.ParseQuery(Context.Request.QueryString.ToString())
+              .ToDictionary(kv => kv.Key, kv => kv.Value.ToString());
+    var here = Context?.Request?.Path + Context?.Request?.QueryString;
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <form id="filterForm" method="get" class="form-inline mb-3" asp-action="Index" asp-controller="TochuCB">
+            <input name="q" value="@Model.q" class="form-control mr-2" placeholder="Tìm tên cán bộ…" />
+            <select name="doi" class="form-control mr-2" asp-items="Model.DoiList">
+                <option value="">-- Đội --</option>
+            </select>
+            <select name="chucvu" class="form-control mr-2" asp-items="Model.ChucVuList">
+                <option value="">-- Chức vụ --</option>
+            </select>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-search mr-1"></i>Lọc</button>
+        </form>
+        <div class="card-header py-3 d-flex align-items-center justify-content-between">
+            <button type="button" class="btn btn-primary mb-3 js-add-cbcs">
+                <i class="fas fa-plus mr-1"></i> Thêm CBCS
+            </button>
+        </div>
+    </div>
+    
+    <div class="card-body">
+        
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Họ tên</th>
+                        <th>Đội</th>
+                        <th>Chức vụ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <encrypted-anchor
+                                asp-controller="TochuCB"
+                                   asp-action="Summary" 
+                                   asp-route-id="@r.IDCBCS"
+                                   asp-route-returnUrl="@here">@r.Hoten</encrypted-anchor></td>
+                            
+                            <td>@r.TenDoi</td>
+                            <td>@r.TenChucVu</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav>
+                <ul class="pagination pagination-sm">
+
+                    <li class="page-item @(Model.Page==1 ? "disabled" : null)">
+                        <encrypted-anchor class="page-link"
+                                          asp-action="Index"
+                                          asp-route-page="@(Model.Page-1)"
+                                          asp-route-q="@Model.q"
+                                          asp-route-doi="@Model.DoiId"
+                                          asp-route-chucvu="@Model.ChucVuId">
+                            «
+                        </encrypted-anchor>
+                    </li>
+
+                    @for (var p = 1; p <= Model.TotalPages; p++)
+                    {
+                        <li class="page-item @(p==Model.Page? "active" : null)">
+                            <encrypted-anchor class="page-link"
+                                              asp-action="Index"
+                                              asp-route-page="@p"
+                                              asp-route-q="@Model.q"
+                                              asp-route-doi="@Model.DoiId"
+                                              asp-route-chucvu="@Model.ChucVuId">
+                                @p
+                            </encrypted-anchor>
+                        </li>
+                    }
+
+                    <li class="page-item @(Model.Page==Model.TotalPages ? "disabled" : null)">
+                        <encrypted-anchor class="page-link"
+                                          asp-action="Index"
+                                          asp-route-page="@(Model.Page+1)"
+                                          asp-route-q="@Model.q"
+                                          asp-route-doi="@Model.DoiId"
+                                          asp-route-chucvu="@Model.ChucVuId">
+                            »
+                        </encrypted-anchor>
+                    </li>
+
+                </ul>
+            </nav>
+        }
+
+    </div>
+</div>
+
+<div id="modal-cbcs" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true"></div>
+<div id="modal-host"></div>
+
+@section Scripts {
+    <script src="~/js/hsnv.app.js"></script>
+    <script>
+        document.getElementById('DoiId').addEventListener('change', function(){
+          const url = new URL(window.location.href);
+          url.searchParams.set('doi', this.value || '');
+          url.searchParams.delete('chucvu'); // reset chuc vu
+          url.searchParams.set('page', '1'); // về trang 1
+          window.location.href = url.toString();
+        });
+    </script>
+}

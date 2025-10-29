@@ -1,0 +1,112 @@
+﻿@model NVCBManagement.Models.ThongKeLoaiVM
+@{
+    ViewData["Title"] = "Thống kê hồ sơ";
+    Layout = "~/Views/Shared/AdminLayout.cshtml"; // SB Admin 2
+    string D(DateTime d) => d.ToString("dd/MM/yyyy");
+    string N2(int n) => n.ToString("00");
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">
+            Diễn biến Hồ sơ từ @D(Model.MonthStart) đến @D(Model.MonthEnd)
+        </h6>
+        <form class="form-inline" method="get" asp-action="ThongKeHS" asp-controller="Home">
+            <div class="form-group mr-2">
+                <label class="mr-2 mb-0 small text-muted">Từ ngày</label>
+                <input type="date" name="from" class="form-control form-control-sm"
+                       value="@Model.MonthStart.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="form-group mr-2">
+                <label class="mr-2 mb-0 small text-muted">Đến ngày</label>
+                <input type="date" name="to" class="form-control form-control-sm"
+                       value="@Model.MonthEnd.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="form-group mr-2">
+                <select name="idDoi" class="form-control">
+                  <option value="">-- Tất cả --</option>
+                  @foreach (var d in (IEnumerable<dynamic>)ViewBag.DoiList)
+                  {
+                      var sel = (ViewBag.DoiSelected != null && (int)ViewBag.DoiSelected == (int)d.IDDOI) ? "selected" : "";
+                      <option value="@d.IDDOI">@d.TenDoi</option>
+                  }
+                </select>
+            </div>
+
+            <button class="btn btn-sm btn-primary">
+                <i class="fas fa-search mr-1"></i> Lọc
+            </button>
+            <button type="button" class="btn btn-sm btn-light ml-2" onclick="window.print()">
+                <i class="fas fa-print mr-1"></i> In
+            </button>
+        </form>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-sm">
+                <thead class="thead-light">
+                    <tr class="text-center">
+                        <th style="width:34%">Loại Hồ sơ</th>
+                        <th style="width:11%">Hiện có</th>
+                        <th style="width:11%">Mở mới</th>
+                        <th style="width:11%">Kết thúc</th>
+                        <th style="width:11%">Tăng/giảm</th>
+                        <th style="width:11%">Hiện hành</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Rows)
+                    {
+                        <tr>
+                            <td>@r.TenLoai</td>
+                            <td class="text-center">@N2(r.HienCo)</td>
+                            <td class="text-center">@N2(r.MoMoi)</td>
+                            <td class="text-center">@N2(r.KetThuc)</td>
+                            <td class="text-center">
+                                <span class="@(r.TangGiam >= 0 ? "text-success" : "text-danger")">
+                                    @((r.TangGiam >= 0 ? "+" : "") + r.TangGiam)
+                                </span>
+                            </td>
+                            <td class="text-center">@N2(r.HienHanh)</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="font-weight-bold">
+                        <td class="text-right">Tổng cộng</td>
+                        <td class="text-center">@N2(Model.TotalHienCo)</td>
+                        <td class="text-center">@N2(Model.TotalMoMoi)</td>
+                        <td class="text-center">@N2(Model.TotalKetThuc)</td>
+                        <td class="text-center">
+                            <span class="@(Model.TotalTangGiam >= 0 ? "text-success" : "text-danger")">
+                                @((Model.TotalTangGiam >= 0 ? "+" : "") + Model.TotalTangGiam)
+                            </span>
+                        </td>
+                        <td class="text-center">@N2(Model.TotalHienHanh)</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        /* In ấn: ẩn control/filter, giữ layout SB Admin 2 */
+        @@media print {
+            .navbar, .sidebar, form.form-inline, .btn, .card-header {
+                display: none !important;
+            }
+
+            .card, .card-body {
+                border: none;
+                box-shadow: none;
+            }
+
+            table {
+                font-size: 12pt;
+            }
+        }
+    </style>
+}

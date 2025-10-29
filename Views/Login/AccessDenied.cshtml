@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Truy cập bị từ chối";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white text-center">
+                <strong>Không có quyền truy cập</strong>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead">Bạn không có quyền để truy cập vào trang này.</p>
+                <a class="btn btn-primary" href="@Url.Action("Index","Login")">
+                    <i class="fas fa-sign-in-alt"></i> Quay về đăng nhập
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

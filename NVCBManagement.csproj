@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="datatables.net-dt" Version="2.3.3" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="2.19.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.8">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
+    <PackageReference Include="TemplateEngine.Docx" Version="1.1.5" />
+    <PackageReference Include="X.PagedList" Version="10.5.9" />
+    <PackageReference Include="X.PagedList.EF" Version="10.5.9" />
+    <PackageReference Include="X.PagedList.Mvc.Core" Version="10.5.9" />
+  </ItemGroup>
+
+<PropertyGroup>
+  <TargetFramework>net9.0</TargetFramework>
+  <Nullable>enable</Nullable>
+  <ImplicitUsings>enable</ImplicitUsings>
+
+  <!-- Biên dịch Razor khi Build/Publish -->
+  <RazorCompileOnBuild>true</RazorCompileOnBuild>
+  <RazorCompileOnPublish>true</RazorCompileOnPublish>
+
+  <!-- Tối ưu publish -->
+  <PublishTrimmed>false</PublishTrimmed> <!-- bật sau (mục 4) khi đã kiểm soát warnings -->
+  <PublishSingleFile>false</PublishSingleFile> <!-- xem mục 3 & 4 -->
+</PropertyGroup>
+
+<!-- Không copy cshtml ra thư mục publish -->
+<ItemGroup>
+  <Content Update="**\*.cshtml" CopyToPublishDirectory="Never" />
+</ItemGroup>
+<ItemGroup>
+  <Folder Include="wwwroot\uploads\attachments\" />
+</ItemGroup>
+<ItemGroup>
+  <Content Include="AppData\app.db">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+  </Content>
+</ItemGroup>
+</Project>

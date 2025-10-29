@@ -1,0 +1,13 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Error";
+    var here = Context?.Request?.Path + Context?.Request?.QueryString;
+}
+
+<div class="text-center mt-5">
+    <h1 class="text-danger">🚨 Lỗi @ViewBag.StatusCode</h1>
+    <p class="lead">Đã xảy ra sự cố khi xử lý yêu cầu của bạn.</p>
+    <encrypted-anchor asp-controller="Account" asp-action="Login" asp-route-returnUrl="@here" class="btn btn-primary mt-3">
+        🏠 Về trang chủ
+    </encrypted-anchor>
+</div>

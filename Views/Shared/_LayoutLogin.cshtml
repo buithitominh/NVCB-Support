@@ -1,0 +1,34 @@
+﻿@*
+  Layout login tối giản, dùng đúng asset của SB Admin 2
+  wwwroot/
+    vendor/bootstrap/js/bootstrap.bundle.min.js
+    vendor/fontawesome-free/css/all.min.css
+    vendor/jquery/jquery.min.js
+    vendor/jquery-easing/jquery.easing.min.js
+    css/sb-admin-2.min.css
+    js/sb-admin-2.min.js
+*@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - NVCBManagement</title>
+
+    <link rel="stylesheet" href="~/vendor/fontawesome-free/css/all.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/sb-admin-2.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <script src="~/vendor/jquery/jquery.min.js" asp-append-version="true"></script>
+    <script src="~/vendor/bootstrap/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    <script src="~/vendor/jquery-easing/jquery.easing.min.js" asp-append-version="true"></script>
+    <script src="~/js/sb-admin-2.min.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

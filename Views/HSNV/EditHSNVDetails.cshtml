@@ -1,0 +1,64 @@
+﻿<div class="modal fade" id="editDetailModal" tabindex="-1" role="dialog" aria-labelledby="editDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-secondary text-white py-2">
+                <h5 class="modal-title" id="editDetailLabel"><i class="fas fa-edit mr-2"></i> Sửa tập hồ sơ</h5>
+                <button type="button" class="close text-white" data-dismiss="modal"><span>×</span></button>
+            </div>
+
+            <form id="editDetailForm" method="post" asp-action="UpdateDetail" asp-controller="HSNV">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="SODK" id="edSodk" />
+                <input type="hidden" name="NAMDK" id="edNamdk" />
+                <input type="hidden" name="TAP" id="edTap" />
+
+                <div class="modal-body">
+                    <div id="editDetailAlert" class="alert alert-danger d-none mb-2"></div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label class="small font-weight-bold">Loại hồ sơ</label>
+                            <select class="form-control" name="IDLOAIHS" id="edLoaiHS"
+                                    asp-items="@(ViewBag.LoaiHSList as IEnumerable<SelectListItem>)">
+                                <option value="">-- chọn --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label class="small font-weight-bold">Đội</label>
+                            <select class="form-control" name="IDDOI" id="edDOI"
+                                    asp-items="@(ViewBag.DoiList as IEnumerable<SelectListItem>)">
+                                <option value="">-- chọn --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label class="small font-weight-bold">Cán bộ</label>
+                            <select class="form-control" name="IDCBCS" id="edCBCS"
+                                    asp-items="@(ViewBag.CBCSList as IEnumerable<SelectListItem>)">
+                                <option value="">-- chọn --</option>
+                            </select>
+                        </div>
+                        
+                    </div>
+
+                    <div class="form-group">
+                        <label class="small font-weight-bold">Trích yếu tập</label>
+                        <textarea class="form-control" rows="2" name="NOIDUNG" id="edNoiDung"
+                                  placeholder="Trích yếu nội dung tập..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-secondary"><i class="fas fa-save mr-1"></i> Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<a id="route-cbcs"
+   asp-controller="CBCS"
+   asp-action="CBCSByDoi"
+   class="d-none"></a>

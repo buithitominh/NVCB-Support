@@ -1,0 +1,520 @@
+﻿@model NVCBManagement.Models.TochuCBSummaryVM
+@{
+    ViewData["Title"] = "Tóm tắt lý lịch";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    string D(DateTime? d) => d.HasValue ? d.Value.ToString("dd/MM/yyyy") : "";
+    string Y(DateTime? y) => y.HasValue ? y.Value.ToString("MM/yyyy") : "";
+    string S(string? s) => string.IsNullOrWhiteSpace(s) ? "—" : s;
+}
+
+<!-- Anti-forgery để JS delete/post đọc được -->
+<form id="__af" class="d-none">
+    @Html.AntiForgeryToken()
+</form>
+
+<div class="d-flex align-items-center mb-3">
+    <h4 class="mb-0 text-primary"><i class="fas fa-id-card mr-2"></i>@Model.Hoten</h4>
+    <div class="ml-auto">
+        <a asp-action="Index" class="btn btn-sm btn-light"><i class="fas fa-arrow-left mr-1"></i> Danh sách</a>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Thông tin cơ bản -->
+    <div class="col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-header py-2 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Thông tin cơ bản</h6>
+                <button type="button"
+                        class="btn btn-sm btn-info js-open-modal"
+                        data-url="/TochuCB/CoreModal?id=@Model.IDCBCS">
+                    <i class="fas fa-edit mr-1"></i> Sửa
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Tên gọi khác</span><span>@S(Model.TenGoiKhac)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Số hiệu CAND</span><strong>@S(Model.SoHieuCAND)</strong></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Ngày sinh</span><strong>@D(Model.NgaySinh)</strong></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Dân tộc</span><span>@S(Model.DanToc)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Nơi sinh</span><span>@S(Model.NoiSinh)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Quê quán</span><span>@S(Model.QueQuan)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Nơi ở</span><span>@S(Model.NoiOHienNay)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Tôn giáo</span><span>@S(Model.TonGiao)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Học vấn</span><span>@S(Model.HocVan)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Nghiệp vụ CA</span><span>@S(Model.NghiepVuCA)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Chuyên môn</span><span>@S(Model.ChuyenMon)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Lý luận CT</span><span>@S(Model.LyLuanCT)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Ngoại ngữ</span><span>@S(Model.NgoaiNgu)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Ngày vào ngành</span><span>@D(Model.NgayVaoNganh)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Đơn vị tuyển</span><span>@S(Model.DonViTuyen)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Đào tạo KTNV</span><span>@S(Model.DaoTaoKTNV)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Kết luận tiêu chuẩn chính trị</span><span>@S(Model.KetLuanChinhTri)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Quy hoạch</span><span>@S(Model.QuyHoach)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Số căn cước</span><span>@S(Model.SoCanCuoc)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Số điện thoại</span><span>@S(Model.DienThoai)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Đang đào tạo</span><span>@S(Model.DangDaoTao)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Nghề nghiệp trước khi vào CA</span><span>@S(Model.NgheNghiepTruocKhiVaoCA)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Thành phần gia đình</span><span>@S(Model.ThanhPhanGiaDinh)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Ngày vào Đoàn</span><span>@D(Model.VaoDoanDate)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Nơi kết nạp Đoàn</span><span>@S(Model.NoiKetNapDoan)</span></li>
+                    
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Ngày vào Đảng</span>
+                        <span>
+                            Dự bị: @D(Model.NgayVaoDangDuBi)
+                            @if (Model.NgayVaoDangChinhThuc.HasValue)
+                            {
+                                <text> • Chính thức: @D(Model.NgayVaoDangChinhThuc)</text>
+                            }
+                        </span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Tổ chức kết nạp Đảng </span><span>@S(Model.ToChucKetNap)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Ngày vào ngành</span><span>@D(Model.NgayVaoNganh)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Đơn vị tuyển</span><span>@S(Model.DonViTuyen)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Công tác chính</span><span>@S(Model.CongTacChinh)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Sức khỏe</span><span>@S(Model.SucKhoe)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Cân nặng</span><span>@S(Model.CanNang)</span></li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Bệnh mãn tính</span><span>@S(Model.BenhManTinh)</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <!-- TÓM TẮT QUÁ TRÌNH CÔNG TÁC -->
+        <div class="card shadow mb-4">
+            <div class="card-header d-flex align-items-center py-2">
+                <h6 class="m-0 font-weight-bold text-primary">Tóm tắt quá trình công tác</h6>
+                <button type="button"
+                        class="btn btn-sm btn-success ml-auto js-open-modal"
+                        data-url="/TochuCB/WorkSummaryModal?id=@Model.IDCBCS">
+                    <i class="fas fa-plus-circle mr-1"></i> Thêm
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Chức danh - chức vụ</th>
+                                <th>Công tác chuyên trách</th>
+                                <th>Đơn vị</th>
+                                <th>File</th>
+                                <th style="width:80px">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.PersonworkSummaries)
+                            {
+                                <tr>
+                                    <td>@Y(r.FromDate) @Y(r.ToDate)</td>
+                                    <td>@S(r.ChucDanh)</td>
+                                    <td>@S(r.CongTacChuyenTrach)</td>
+                                    <td>@S(r.DonVi)</td>
+                                    <td class="text-nowrap">
+                                        @if (!string.IsNullOrEmpty(r.AttachUrl) && !string.IsNullOrEmpty(r.AttachUrl))
+                                        {
+                                            var href = r.AttachUrl!.StartsWith("/c/", StringComparison.OrdinalIgnoreCase)
+                                            ? r.AttachUrl
+                                            : Url.Action("DegreePreview", "TochuCB", new { id = r.AttachUrl }); // fallback nếu chưa mã hoá
+
+                                            <a href="@href" target="_blank" class="d-inline-block text-decoration-none">
+                                                <div data-pdf="@href" title="@r.AttachUrl">File</div>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span>—</span>
+                                        }
+                                    </td>
+                                    <td class="text-nowrap text-center">
+                                        <button class="btn btn-xs btn-outline-primary js-open-modal"
+                                                title="Sửa"
+                                                data-url="/TochuCB/WorkSummaryModal?id=@Model.IDCBCS&rowId=@r.WorkSumId">
+                                            <i class="fas fa-pen"></i>
+                                        </button>
+                                        <button class="btn btn-xs btn-outline-danger js-del"
+                                                title="Xóa"
+                                                data-url="/TochuCB/WorkSummaryDelete?id=@r.WorkSumId">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bậc hàm / Hệ số lương -->
+        <div class="card shadow mb-4">
+            <div class="card-header d-flex align-items-center py-2">
+                <h6 class="m-0 font-weight-bold text-primary">Bậc hàm / Hệ số lương</h6>
+                <button type="button"
+                        class="btn btn-sm btn-success ml-auto js-open-modal"
+                        data-url="/TochuCB/RankHistoryModal?id=@Model.IDCBCS">
+                    <i class="fas fa-plus-circle mr-1"></i> Thêm
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Bậc hàm</th>
+                                <th>Hệ số lương</th>
+                                <th>Tháng/năm</th>
+                                <th>File</th>
+                                <th style="width:92px">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.RankRows)
+                            {
+                                <tr>
+                                    <td>@S(r.BacHam)</td>
+                                    <td>@S(r.HeSoLuong)</td>
+                                    <td>@Y(r.NgayHieuLuc)</td>
+                                    <td class="text-nowrap">
+                                        @if (!string.IsNullOrEmpty(r.AttachUrl) && !string.IsNullOrEmpty(r.AttachUrl))
+                                        {
+                                            var href = r.AttachUrl!.StartsWith("/c/", StringComparison.OrdinalIgnoreCase)
+                                            ? r.AttachUrl
+                                            : Url.Action("DegreePreview", "TochuCB", new { id = r.AttachUrl }); // fallback nếu chưa mã hoá
+
+                                            <a href="@href" target="_blank" class="d-inline-block text-decoration-none">
+                                                <div data-pdf="@href" title="@r.AttachUrl">File</div>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span>—</span>
+                                        }
+                                    </td>
+                                    <td class="text-nowrap text-center">
+                                        <button type="button" class="btn btn-xs btn-outline-primary js-open-modal"
+                                                data-url="/TochuCB/RankHistoryModal?id=@Model.IDCBCS&rid=@r.RankHisId">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-xs btn-outline-danger js-del"
+                                                data-url="/TochuCB/RankHistoryDelete?id=@r.RankHisId">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quan hệ gia đình -->
+        <div class="card shadow mb-4">
+            <div class="card-header d-flex align-items-center py-2">
+                <h6 class="m-0 font-weight-bold text-primary">Quan hệ gia đình</h6>
+                <button type="button"
+                        class="btn btn-sm btn-success ml-auto js-open-modal"
+                        data-url="/TochuCB/FamilyModal?id=@Model.IDCBCS">
+                    <i class="fas fa-plus-circle mr-1"></i> Thêm
+                </button>
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th style="width:130px">Quan hệ</th>
+                            <th>Họ và tên</th>
+                            <th style="width:120px">Năm sinh</th>
+                            <th>Nghề nghiệp, chức vụ, cơ quan, nơi thường trú</th>
+                            <th class="text-center" style="width:92px">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.FamilyRows)
+                        {
+                            <tr>
+                                <td>@S(row.QuanHe)</td>
+                                <td>@S(row.HoTen)</td>
+                                <td>@(row.NamSinh?.ToString() ?? "—")</td>
+                                <td>@S(row.NgheNghiep)</td>
+                                <td class="text-nowrap text-center">
+                                    <button class="btn btn-xs btn-outline-primary mr-1 js-open-modal"
+                                            data-url="/TochuCB/FamilyModal?id=@Model.IDCBCS&rowId=@row.Id"
+                                            title="Sửa">
+                                        <i class="fas fa-pen"></i>
+                                    </button>
+                                    <button class="btn btn-xs btn-outline-danger js-del"
+                                            data-url="/TochuCB/FamilyDelete?id=@row.Id"
+                                            title="Xóa">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Đào tạo - bằng cấp -->
+        <div class="card shadow mb-4">
+            <div class="card-header d-flex align-items-center py-2">
+                <h6 class="m-0 font-weight-bold text-primary">Đào tạo </h6>
+                <button type="button"
+                        class="btn btn-sm btn-success ml-auto js-open-modal"
+                        data-url="/TochuCB/TrainingModal?id=@Model.IDCBCS">
+                    <i class="fas fa-plus-circle mr-1"></i> Thêm
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th style="width:90px">Thời gian</th>
+                                <th>Chuyên ngành</th>
+                                <th>Trình độ</th>
+                                <th>Hình thức</th>
+                                <th>Trường</th>
+                                <th>Bằng cấp</th>
+                                <th style="width:92px">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in Model.TrainingRows)
+                            {
+                                <tr>
+                                    <td>@Y(t.TuNgay) @Y(t.DenNgay)</td>
+                                    <td>@S(t.ChuyenNganh)</td>
+                                    <td>@S(t.TrinhDo)</td>
+                                    <td>@S(t.HinhThuc)</td>
+                                    <td>@S(t.Truong)</td>
+                                    <td class="text-nowrap">
+                                        @if (!string.IsNullOrEmpty(t.BangCapFileName) && !string.IsNullOrEmpty(t.BangCapUrl))
+                                        {
+                                            var href = t.BangCapUrl!.StartsWith("/c/", StringComparison.OrdinalIgnoreCase)
+                                            ? t.BangCapUrl
+                                            : Url.Action("DegreePreview", "TochuCB", new { id = t.BangCapUrl }); // fallback nếu chưa mã hoá
+
+                                            <a href="@href" target="_blank" class="d-inline-block text-decoration-none">
+                                                <div data-pdf="@href" title="@t.BangCapFileName">File</div>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span>—</span>
+                                        }
+                                    </td>
+
+                                    <td class="text-nowrap">
+                                        <button type="button" class="btn btn-xs btn-outline-primary js-open-modal"
+                                                data-url="/TochuCB/TrainingModal?id=@Model.IDCBCS&tid=@t.TrainingId">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-xs btn-outline-danger js-del"
+                                                data-url="/TochuCB/TrainingDelete?id=@t.TrainingId">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khen thưởng -->
+        <div class="card shadow mb-4">
+            <div class="card-header d-flex align-items-center py-2">
+                <h6 class="m-0 font-weight-bold text-primary">Khen thưởng</h6>
+                <button type="button"
+                        class="btn btn-sm btn-success ml-auto js-open-modal"
+                        data-url="/TochuCB/RewardModal?id=@Model.IDCBCS">
+                    <i class="fas fa-plus-circle mr-1"></i> Thêm
+                </button>
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Tháng/năm</th>
+                            <th>Hình thức</th>
+                            <th>Cấp khen thưởng</th>
+                            <th>File</th>
+                            <th class="text-center" style="width:92px">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.RewardRows)
+                        {
+                            <tr>
+                                <td>@Y(row.ThoiGian)</td>
+                                <td>@S(row.HinhThuc)</td>
+                                <td>@S(row.CapKhenThuong)</td>
+                                <td class="text-nowrap">
+                                    @if (!string.IsNullOrEmpty(row.AttachUrl) && !string.IsNullOrEmpty(row.AttachUrl))
+                                    {
+                                        var href = row.AttachUrl!.StartsWith("/c/", StringComparison.OrdinalIgnoreCase)
+                                        ? row.AttachUrl
+                                        : Url.Action("DegreePreview", "TochuCB", new { id = row.AttachUrl }); // fallback nếu chưa mã hoá
+
+                                        <a href="@href" target="_blank" class="d-inline-block text-decoration-none">
+                                            <div data-pdf="@href" title="@row.AttachUrl">File</div>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>—</span>
+                                    }
+                                </td>
+                                <td class="text-nowrap text-center">
+                                    <button class="btn btn-xs btn-outline-primary mr-1 js-open-modal"
+                                            data-url="/TochuCB/RewardModal?id=@Model.IDCBCS&rowId=@row.Id"
+                                            title="Sửa">
+                                        <i class="fas fa-pen"></i>
+                                    </button>
+                                    <button class="btn btn-xs btn-outline-danger js-del"
+                                            data-url="/TochuCB/RewardDelete?id=@row.Id"
+                                            title="Xóa">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Kỷ luật -->
+        <div class="card shadow mb-4">
+            <div class="card-header d-flex align-items-center py-2">
+                <h6 class="m-0 font-weight-bold text-primary">Kỷ luật</h6>
+                <button type="button"
+                        class="btn btn-sm btn-success ml-auto js-open-modal"
+                        data-url="/TochuCB/DisciplineModal?id=@Model.IDCBCS">
+                    <i class="fas fa-plus-circle mr-1"></i> Thêm
+                </button>
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Tháng/năm</th>
+                            <th>Hình thức</th>
+                            <th>Nội dung</th>
+                            <th>Cấp quyết định</th>
+                            <th>File</th>
+                            <th class="text-center" style="width:92px">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.DisciplineRows)
+                        {
+                            <tr>
+                                <td>@Y(row.ThoiGian)</td>
+                                <td>@S(row.HinhThuc)</td>
+                                <td>@S(row.NoiDung)</td>
+                                <td>@S(row.CapQuyetDinh)</td>
+                                <td class="text-nowrap">
+                                    @if (!string.IsNullOrEmpty(row.AttachUrl) && !string.IsNullOrEmpty(row.AttachUrl))
+                                    {
+                                        var href = row.AttachUrl!.StartsWith("/c/", StringComparison.OrdinalIgnoreCase)
+                                        ? row.AttachUrl
+                                        : Url.Action("DegreePreview", "TochuCB", new { id = row.AttachUrl }); // fallback nếu chưa mã hoá
+
+                                        <a href="@href" target="_blank" class="d-inline-block text-decoration-none">
+                                            <div data-pdf="@href" title="@row.AttachUrl">File</div>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>—</span>
+                                    }
+                                </td>
+                                <td class="text-nowrap text-center">
+                                    <button class="btn btn-xs btn-outline-primary mr-1 js-open-modal"
+                                            data-url="/TochuCB/DisciplineModal?id=@Model.IDCBCS&rowId=@row.Id"
+                                            title="Sửa">
+                                        <i class="fas fa-pen"></i>
+                                    </button>
+                                    <button class="btn btn-xs btn-outline-danger js-del"
+                                            data-url="/TochuCB/DisciplineDelete?id=@row.Id"
+                                            title="Xóa">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+</div>
+</div>
+<!-- nơi nhét partial modal -->
+<div id="modal-host"></div>
+
+@section Scripts{
+    <script src="~/lib/pdfjs/pdf.min.js" asp-append-version="true"></script>
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = '/lib/pdfjs/pdf.worker.min.js';
+        }
+    </script>
+    
+    <script src="~/js/hsnv.app.js" asp-append-version="true"></script>
+
+}

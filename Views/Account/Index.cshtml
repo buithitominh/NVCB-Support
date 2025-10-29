@@ -1,0 +1,46 @@
+﻿@model IEnumerable<NVCBManagement.Models.UserLogin>
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var Role = string.Empty;
+}
+<div class="card shadow mb-4">
+    <div class="card-header d-flex justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Danh sách User</h6>
+        <button class="btn btn-sm btn-primary js-add-user">
+            <i class="fas fa-plus"></i> Thêm tài khoản
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Tài khoản</th>
+                        <th>Quyền</th>
+                        <th style="width:120px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>@u.Username</td>
+                            <td>@(u.Permission == 1 ? "Admin" : u.Permission == 2 ? "Cán bộ" : "TCCB" )</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-secondary js-edit-user" data-id="@u.Username"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-outline-danger js-del-user" data-id="@u.Username"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="modal-user" class="modal fade"></div>
+
+@section Scripts {
+    <script src="~/js/hsnv.app.js"></script>
+}

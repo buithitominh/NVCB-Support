@@ -1,0 +1,57 @@
+﻿<div class="modal fade" id="endDetailModal" tabindex="-1" role="dialog" aria-labelledby="endDetailLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-warning text-dark py-2">
+                <h5 class="modal-title" id="endDetailLabel">
+                    <i class="fas fa-exclamation-triangle mr-2"></i> Xác nhận kết thúc tập
+                </h5>
+                <button type="button" class="close" data-dismiss="modal"><span>×</span></button>
+            </div>
+
+            <div class="modal-body">
+                <div id="endDetailAlert" class="alert alert-danger d-none mb-2"></div>
+
+                <p class="mb-1"><b>Số ĐK/Năm ĐK/Tập:</b> <span id="lblInfo"></span></p>
+
+                <!-- KHỐI CHẾ ĐỘ TỰ ĐỘNG (IDLOAIHS == 1): chỉ hiển thị -->
+                <div id="autoBlock" class="mb-2 d-none">
+                    <p class="mb-1"><b>Số kết thúc:</b> <span id="lblSoKT"></span></p>
+                    <p class="mb-1"><b>Ngày kết thúc:</b> <span id="lblNgayKT"></span></p>
+                </div>
+
+                <!-- KHỐI CHẾ ĐỘ NHẬP TAY (IDLOAIHS != 1): có ô nhập -->
+                <form id="endDetailForm" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="sodk" id="hdSodk" />
+                    <input type="hidden" name="namdk" id="hdNamdk" />
+                    <input type="hidden" name="tap" id="hdTap" />
+                    <input type="hidden" id="hdTuDangKy" value="false" />
+
+                    <div id="manualBlock" class="d-none">
+                        <div class="form-group mb-2">
+                            <label class="form-label">Số kết thúc</label>
+                            <input type="number" min="1" class="form-control" name="soKT" id="inpSoKT" />
+                            <div class="invalid-feedback" id="valSoKT"></div>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="form-label">Ngày kết thúc</label>
+                            <input type="date" class="form-control" name="ngayKetThuc" id="inpNgayKT" />
+                            <div class="invalid-feedback" id="valNgayKT"></div>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="form-label">Ngày nộp lưu (tuỳ chọn)</label>
+                            <input type="date" class="form-control" name="ngayNopLuu" id="inpNgayNop" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-warning" id="btnEndConfirm">
+                    <i class="fas fa-check mr-1"></i> Xác nhận kết thúc
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

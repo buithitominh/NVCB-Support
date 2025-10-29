@@ -1,0 +1,81 @@
+﻿@model NVCBManagement.Models.PersonRankHistory
+
+@{
+    Layout = null;
+    var id = (int)ViewBag.IDCBCS;
+    var isEdit = Model?.RankHisId > 0;
+}
+
+<div class="modal fade" id="rankModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-secondary text-white py-2">
+                <h5 class="modal-title"><i class="fas fa-user-shield mr-2"></i>@((isEdit ? "Sửa bậc hàm / hệ số" : "Thêm bậc hàm / hệ số")) </h5>
+                <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <form id="rankForm" method="post" asp-controller="TochuCB" asp-action="RankHistorySave">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="idcbcs" value="@id" />
+                <input type="hidden" name="RankHisId" value="@Model?.RankHisId" />
+
+                <div class="modal-body">
+                    <div id="rankAlert" class="alert alert-danger d-none"></div>
+
+                    <div class="form-group">
+                        <label>Bậc hàm</label>
+                        <div class="input-group">
+                            <select name="BacHamId" class="form-control js-ref" data-cat="BAC_HAM" data-value="@Model.BacHamId" required></select>
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-secondary js-ref-add" type="button" data-cat="BAC_HAM">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hệ số lương</label>
+                        <div class="input-group">
+                            <select name="HeSoLuongId" class="form-control js-ref" data-cat="HESO_LUONG" data-value="@Model.HeSoLuongId" required></select>
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-secondary js-ref-add" type="button" data-cat="HESO_LUONG">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ngày hiệu lực</label>
+                        <input type="date" name="EffectiveDate" value="@(Model.EffectiveDate.ToString("yyyy-MM-dd"))" class="form-control" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">File đính kèm (PDF)</label>
+                        <input type="file" name="attachFile" accept="application/pdf" class="form-control" />
+                    </div>
+
+                    @if (Model.AttachmentId != null)
+                    {
+                        <div class="d-flex align-items-center gap-3">
+                            <a class="link-primary" target="_blank"
+                               href="@Url.Action("DegreePreview", "TochuCB", new { id = Model.AttachmentId })">
+                                Xem file hiện tại
+                            </a>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="removeFile" value="true" id="rmfile">
+                                <label class="form-check-label" for="rmfile">Xoá file</label>
+                            </div>
+                        </div>
+                    }
+                    <input type="hidden" name="attachmentId" value="@(Model.AttachmentId?.ToString())" />
+
+                    <div class="form-group">
+                        <label>Ghi chú</label>
+                        <input type="text" name="note" class="form-control" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-light" data-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-secondary"><i class="fas fa-save mr-1"></i>@((isEdit ? "Lưu thay đổi" : "Thêm"))</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
